@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Kiểm Tra Đánh Giá Năng Lực IELTS Writing Task 1</title>
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --incorrect-bg: #fee2e2;
+            --incorrect-border: #ef4444;
+            --ombre-main: linear-gradient(135deg, #4f46e5, #ec4899);
+            --ombre-sec1: linear-gradient(135deg, #10b981, #3b82f6);
+            --ombre-sec2: linear-gradient(135deg, #f59e0b, #f97316);
+            --ombre-sec3: linear-gradient(135deg, #f97316, #ef4444);
+            --ombre-sec4: linear-gradient(135deg, #ef4444, #8b5cf6);
+            --ombre-btn: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--ombre-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #4b5563;
+        }
+
+        .section-header {
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 40px 0 20px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .sec1-bg { background: var(--ombre-sec1); }
+        .sec2-bg { background: var(--ombre-sec2); }
+        .sec3-bg { background: var(--ombre-sec3); }
+        .sec4-bg { background: var(--ombre-sec4); }
+
+        .section-goal {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: normal;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .option:hover {
+            background-color: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .option input {
+            margin-top: 5px;
+            margin-right: 12px;
+            accent-color: #3b82f6;
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            font-weight: 600;
+        }
+
+        .option.incorrect {
+            background-color: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+
+        .explanation {
+            display: none;
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--correct-border);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #166534;
+        }
+
+        .explanation strong {
+            color: #15803d;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit {
+            background: var(--ombre-btn);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-retry {
+            background: #6b7280;
+            display: none;
+        }
+
+        .btn-retry:hover {
+            background: #4b5563;
+        }
+
+        .result-banner {
+            display: none;
+            background: var(--ombre-main);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-box {
+            display: none;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.8rem; }
+            .section-header { font-size: 1.3rem; }
+            .question-card { padding: 15px; }
+            .btn { width: 100%; }
+            .btn-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="main-title">Đề Kiểm Tra Năng Lực IELTS Writing Task 1</h1>
+        <p class="subtitle">Mục tiêu Band 6.5 - 7.0 | 40 Câu hỏi trắc nghiệm</p>
+    </header>
+
+    <div id="result-banner" class="result-banner"></div>
+
+    <form id="quiz-form">
+        <!-- PHẦN 1 -->
+        <div class="section-header sec1-bg">
+            PHẦN 1: NHẬN BIẾT (Câu 1 - 10)
+            <span class="section-goal">Mục tiêu: Kiểm tra khả năng ghi nhớ kiến thức cơ bản về quy chế thi, cấu trúc bài và định nghĩa tiêu chí.</span>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 1. Theo hướng dẫn làm bài thi IELTS Writing Task 1, thí sinh nên phân bổ 20 phút làm bài như thế nào là hợp lý nhất?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q1" value="A"> A. Dành 2 phút đầu đọc đề, 18 phút còn lại tập trung viết bài liên tục.</label>
+                <label class="option"><input type="radio" name="q1" value="B"> B. Dành 5 phút phân tích biểu đồ và lập dàn ý, 15 phút viết bài.</label>
+                <label class="option"><input type="radio" name="q1" value="C"> C. Dành 10 phút lập dàn ý chi tiết, 10 phút còn lại viết phần thân bài.</label>
+                <label class="option"><input type="radio" name="q1" value="D"> D. Viết bài ngay lập tức trong toàn bộ 20 phút để đảm bảo đạt đủ số từ.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Tài liệu khuyên dành 5 phút đầu để phân tích dữ liệu, nhóm ý và dàn ý, 15 phút còn lại để viết bài nhằm đảm bảo tính logic.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 2. Yêu cầu số từ tối thiểu đối với IELTS Writing Task 1 là bao nhiêu?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q2" value="A"> A. 120 từ</label>
+                <label class="option"><input type="radio" name="q2" value="B"> B. 150 từ</label>
+                <label class="option"><input type="radio" name="q2" value="C"> C. 200 từ</label>
+                <label class="option"><input type="radio" name="q2" value="D"> D. 250 từ</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Task 1 yêu cầu viết "a minimum of 150 words".</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 3. Đoạn tổng quan (Overview) của Writing Task 1 tuyệt đối KHÔNG được chứa thông tin nào sau đây?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q3" value="A"> A. Xu hướng chung của các đường hoặc cột số liệu trên biểu đồ.</label>
+                <label class="option"><input type="radio" name="q3" value="B"> B. Số liệu cụ thể (phần trăm, số lượng, năm cụ thể cho từng đối tượng).</label>
+                <label class="option"><input type="radio" name="q3" value="C"> C. Đặc điểm nổi bật nhất (đỉnh cao nhất hoặc điểm rơi thấp nhất).</label>
+                <label class="option"><input type="radio" name="q3" value="D"> D. Sự khác biệt tổng thể lớn nhất giữa các hạng mục được cung cấp.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Overview chỉ tóm tắt bức tranh toàn cảnh, việc đưa số liệu chi tiết vào overview là sai cấu trúc và sẽ bị trừ điểm Task Achievement.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="C">
+            <div class="q-text">Câu 4. Cấu trúc chuẩn gồm 4 đoạn cho một bài IELTS Writing Task 1 là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q4" value="A"> A. Introduction - Overview - Body 1 - Conclusion</label>
+                <label class="option"><input type="radio" name="q4" value="B"> B. Introduction - Body 1 - Body 2 - Conclusion</label>
+                <label class="option"><input type="radio" name="q4" value="C"> C. Introduction - Overview - Body 1 - Body 2</label>
+                <label class="option"><input type="radio" name="q4" value="D"> D. Overview - Body 1 - Body 2 - Body 3</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Cấu trúc 4 đoạn chuẩn là Mở bài (Intro), Tổng quan (Overview), và 2 đoạn Thân bài (Body 1 & 2). Không cần kết luận (Conclusion) trong Task 1.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="C">
+            <div class="q-text">Câu 5. Thì (Tense) nào thường được sử dụng để mô tả các số liệu hoặc dự đoán thuộc về tương lai trong biểu đồ?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q5" value="A"> A. Các dạng của thì Past Simple (Quá khứ đơn).</label>
+                <label class="option"><input type="radio" name="q5" value="B"> B. Các dạng của thì Present Perfect (Hiện tại hoàn thành).</label>
+                <label class="option"><input type="radio" name="q5" value="C"> C. Các thì Future hoặc các cấu trúc dự đoán (is expected to, is projected to).</label>
+                <label class="option"><input type="radio" name="q5" value="D"> D. Các dạng của thì Present Continuous (Hiện tại tiếp diễn).</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Đối với dữ liệu tương lai, cần dùng thì tương lai hoặc từ vựng chỉ dự đoán như "is projected/expected to".</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 6. Nhóm từ vựng nào sau đây KHÔNG dùng để mô tả xu hướng TĂNG?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q6" value="A"> A. Rise, increase, climb</label>
+                <label class="option"><input type="radio" name="q6" value="B"> B. Decline, plummet, drop</label>
+                <label class="option"><input type="radio" name="q6" value="C"> C. Grow, go up, surge</label>
+                <label class="option"><input type="radio" name="q6" value="D"> D. Reach a peak, soar</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Decline, plummet, drop là các từ mô tả xu hướng giảm.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="A">
+            <div class="q-text">Câu 7. Theo Band Descriptors, tiêu chí nào sau đây đánh giá việc thí sinh có "presents a clear overview" hay không?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q7" value="A"> A. Tiêu chí Task Achievement</label>
+                <label class="option"><input type="radio" name="q7" value="B"> B. Tiêu chí Coherence and Cohesion</label>
+                <label class="option"><input type="radio" name="q7" value="C"> C. Tiêu chí Lexical Resource</label>
+                <label class="option"><input type="radio" name="q7" value="D"> D. Tiêu chí Grammatical Range and Accuracy</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> "Presents a clear overview" là mô tả nguyên văn nằm ở Band 7 của tiêu chí Task Achievement.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="C">
+            <div class="q-text">Câu 8. Các từ như this, that, these, those, it, they thuộc nhóm phương tiện liên kết (cohesive devices) nào?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q8" value="A"> A. Nhóm Linking words (Từ nối)</label>
+                <label class="option"><input type="radio" name="q8" value="B"> B. Nhóm Substitution (Phép thay thế)</label>
+                <label class="option"><input type="radio" name="q8" value="C"> C. Nhóm Referencing (Phép tham chiếu)</label>
+                <label class="option"><input type="radio" name="q8" value="D"> D. Nhóm Conjunctions (Liên từ)</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Các đại từ chỉ định này thuộc phép tham chiếu (referencing), giúp bài viết liên kết mà không bị lặp từ.</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 9. Đâu là hai yếu tố cốt lõi cần có trong phần Overview của dạng biểu đồ có sự thay đổi theo thời gian?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q9" value="A"> A. Đưa ra quan điểm cá nhân và đề xuất các giải pháp khả thi.</label>
+                <label class="option"><input type="radio" name="q9" value="B"> B. Nêu bật xu hướng chính (Main trends) và Đặc điểm nổi bật (Key highlights).</label>
+                <label class="option"><input type="radio" name="q9" value="C"> C. Thực hiện so sánh chi tiết từng năm và Liệt kê tất cả các danh mục.</label>
+                <label class="option"><input type="radio" name="q9" value="D"> D. Bao gồm câu dẫn nhập Mở bài và một câu tóm lược Kết bài.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Một overview hoàn chỉnh của biểu đồ động phải nêu được xu hướng (tăng/giảm) và đặc điểm nổi bật (cao nhất/thấp nhất).</div>
+        </div>
+
+        <div class="question-card" data-section="Nhận biết" data-answer="B">
+            <div class="q-text">Câu 10. Việc chia đoạn (paragraphing) được đánh giá ở tiêu chí nào?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q10" value="A"> A. Task Achievement</label>
+                <label class="option"><input type="radio" name="q10" value="B"> B. Coherence and Cohesion</label>
+                <label class="option"><input type="radio" name="q10" value="C"> C. Lexical Resource</label>
+                <label class="option"><input type="radio" name="q10" value="D"> D. Grammatical Range and Accuracy</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Coherence and Cohesion quy định rõ việc chia đoạn, ví dụ ở Band 7 là "Paragraphing is generally used effectively".</div>
+        </div>
+
+        <!-- PHẦN 2 -->
+        <div class="section-header sec2-bg">
+            PHẦN 2: THÔNG HIỂU (Câu 11 - 20)
+            <span class="section-goal">Mục tiêu: Giải thích các khái niệm, phân biệt các lỗi kẹt band giữa Band 5, 6 và 7.</span>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="C">
+            <div class="q-text">Câu 11. Dựa vào Band Descriptors, sự khác biệt lớn nhất ở phần Overview giữa bài đạt Band 5 và Band 6 là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q11" value="A"> A. Band 5 có overview hoàn chỉnh nhưng sai số liệu, Band 6 thiếu overview hoàn toàn nhưng đúng số liệu.</label>
+                <label class="option"><input type="radio" name="q11" value="B"> B. Band 5 không có bất kỳ số liệu thực tế nào, trong khi Band 6 trình bày toàn bộ dữ liệu một cách chi tiết.</label>
+                <label class="option"><input type="radio" name="q11" value="C"> C. Band 5 liệt kê chi tiết một cách máy móc, trong khi Band 6 có cố gắng đưa ra một tổng quan liên quan.</label>
+                <label class="option"><input type="radio" name="q11" value="D"> D. Cả hai band đều giống nhau ở việc yêu cầu liệt kê mọi điểm khác biệt của biểu đồ vào phần Tổng quan.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band 5 mô tả "recounting of detail is mainly mechanical", thường sa đà vào chi tiết; Band 6 "a relevant overview is attempted".</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 12. Lý do chính khiến giám khảo trừ điểm nếu bạn chép y nguyên câu hỏi của đề bài vào phần Mở bài là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q12" value="A"> A. Giám khảo sẽ cho rằng bạn gian lận và có thể hủy bỏ toàn bộ kết quả bài thi Writing của bạn.</label>
+                <label class="option"><input type="radio" name="q12" value="B"> B. Số từ chép y nguyên sẽ không được tính vào tổng số từ và thể hiện sự hạn chế về vốn từ vựng.</label>
+                <label class="option"><input type="radio" name="q12" value="C"> C. Câu hỏi của đề bài thường sử dụng cấu trúc ngữ pháp quá phức tạp, không phù hợp cho phần Mở bài.</label>
+                <label class="option"><input type="radio" name="q12" value="D"> D. Việc chép lại nguyên văn sẽ làm cho bài viết của bạn quá dài, vượt quá giới hạn số từ tối đa cho phép.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band Descriptors quy định rõ sự lặp lại từ của đề bài thể hiện hạn chế ở Lexical Resource, và những cụm copy y nguyên sẽ không được đếm.</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 13. Bài viết sử dụng nhiều từ nối như Firstly, Secondly, Moreover... ở đầu mỗi câu nhưng chỉ đạt Band 6 CC. Lý do là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q13" value="A"> A. Bài viết thiếu từ nối ở giữa các mệnh đề phụ, khiến mạch văn trở nên rời rạc và khó theo dõi.</label>
+                <label class="option"><input type="radio" name="q13" value="B"> B. Từ nối được dùng một cách máy móc, gượng ép (cohesion may be faulty or mechanical due to overuse).</label>
+                <label class="option"><input type="radio" name="q13" value="C"> C. Các từ nối được sử dụng đa số bị sai chính tả hoặc không phù hợp với văn phong học thuật của IELTS.</label>
+                <label class="option"><input type="radio" name="q13" value="D"> D. Bài viết không chia đoạn hợp lý, gộp chung tất cả các ý tưởng được liên kết vào cùng một đoạn văn.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Ở Band 6 CC, bảng điểm ghi "cohesion within and/or between sentences may be faulty or mechanical due to misuse, overuse".</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 14. Viết "người lớn học vì sở thích nhiều hơn là vì công việc, điều này là do hiện nay áp lực công việc quá lớn..." bị trừ điểm TA vì sao?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q14" value="A"> A. Câu văn chứa quá nhiều lỗi sai ngữ pháp nghiêm trọng, khiến giám khảo không thể hiểu được ý nghĩa cốt lõi.</label>
+                <label class="option"><input type="radio" name="q14" value="B"> B. Bài Task 1 không được phép đưa quan điểm, suy đoán hay giải thích cá nhân ngoài dữ liệu biểu đồ.</label>
+                <label class="option"><input type="radio" name="q14" value="C"> C. Thí sinh sử dụng sai các từ vựng chuyên ngành, không thể hiện đúng tính chất của chủ đề đang được đề cập.</label>
+                <label class="option"><input type="radio" name="q14" value="D"> D. Câu văn quá ngắn và thiếu sự liên kết logic với các câu trước đó, làm đứt gãy mạch triển khai của bài.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Task 1 chỉ yêu cầu báo cáo dữ liệu (information transfer). Đưa quan điểm cá nhân, suy diễn lý do làm sai lệch nhiệm vụ bài viết.</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 15. Thí sinh cố gắng dùng câu phức nhưng thường xuyên viết sai cấu trúc hoặc sai dấu câu, trong khi câu đơn viết đúng. Bài sẽ nằm ở Band mấy GRA?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q15" value="A"> A. Rớt xuống Band 4</label>
+                <label class="option"><input type="radio" name="q15" value="B"> B. Nằm ở Band 5 hoặc 6</label>
+                <label class="option"><input type="radio" name="q15" value="C"> C. Vẫn đạt Band 7</label>
+                <label class="option"><input type="radio" name="q15" value="D"> D. Xuất sắc Band 8</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Mô tả Band 6 GRA ghi rõ "Examples of more complex structures are not marked by the same level of accuracy as in simple structures".</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 16. Thuật ngữ "Zigzag structure" trong việc kết nối câu có nghĩa là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q16" value="A"> A. Viết đan xen một câu cực kỳ phức tạp rồi đến một câu đơn giản liên tục để tạo nhịp điệu cho bài.</label>
+                <label class="option"><input type="radio" name="q16" value="B"> B. Lấy thông tin ở cuối câu trước làm điểm xuất phát cho câu sau, giúp mạch văn trơn tru tự nhiên thay vì lạm dụng liên từ.</label>
+                <label class="option"><input type="radio" name="q16" value="C"> C. Nhảy từ ý này sang ý khác liên tục mà không cần theo một trật tự thời gian hay mức độ quan trọng.</label>
+                <label class="option"><input type="radio" name="q16" value="D"> D. Chỉ sử dụng hai từ nối "However" và "Therefore" luân phiên nhau để kết nối toàn bộ các đoạn văn trong bài.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Zigzag structure giúp các ý liên kết mượt mà bằng phép tham chiếu thay vì dùng từ nối cơ học.</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 17. Sự khác biệt giữa Band 6 và Band 7 ở tiêu chí Lexical Resource liên quan đến "Collocation" là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q17" value="A"> A. Band 6 hoàn toàn không sử dụng collocation, trong khi Band 7 bắt buộc phải dùng hoàn hảo 100% các cụm từ này.</label>
+                <label class="option"><input type="radio" name="q17" value="B"> B. Band 6 cố gắng dùng từ vựng ít phổ biến nhưng sai ngữ cảnh; Band 7 có nhận thức về phong cách và collocation dù có vài sai sót nhỏ.</label>
+                <label class="option"><input type="radio" name="q17" value="C"> C. Band 6 thường xuyên dùng sai chính tả các từ vựng học thuật, trong khi Band 7 không bao giờ mắc lỗi chính tả.</label>
+                <label class="option"><input type="radio" name="q17" value="D"> D. Tiêu chí collocation chỉ được đánh giá ở kỹ năng Speaking, hoàn toàn không được tính điểm trong phần thi Writing Task 1.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band 7 LR mô tả "An awareness of style and collocation is evident, though inappropriacies occur".</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="B">
+            <div class="q-text">Câu 18. Nếu thí sinh mô tả hoàn hảo mọi số liệu trong biểu đồ nhưng KHÔNG nhóm các số liệu (grouping) thành các hạng mục có điểm chung, hệ quả là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q18" value="A"> A. Vẫn giữ nguyên được Band 7 hoặc cao hơn vì sự chính xác tuyệt đối của các số liệu được đưa ra.</label>
+                <label class="option"><input type="radio" name="q18" value="B"> B. Rớt xuống Band 5 do chỉ "liệt kê máy móc" các chi tiết rời rạc và thiếu đi cái nhìn tổng thể toàn diện.</label>
+                <label class="option"><input type="radio" name="q18" value="C"> C. Bị đánh tụt điểm ở tiêu chí Lexical Resource do việc lặp đi lặp lại các cấu trúc miêu tả số liệu nhàm chán.</label>
+                <label class="option"><input type="radio" name="q18" value="D"> D. Bị trừ điểm nặng ở tiêu chí Grammatical Range vì việc liệt kê khiến câu văn trở nên quá dài và phức tạp.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band 7 yêu cầu "data are appropriately categorised". Nếu không nhóm mà chỉ liệt kê từng cái một, bài sẽ rơi vào lỗi mechanical recounting của Band 5.</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="C">
+            <div class="q-text">Câu 19. Khi biểu đồ có số liệu của 10 quốc gia, việc liệt kê chi tiết từng con số của cả 10 quốc gia sẽ vi phạm yêu cầu nào của đề bài?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q19" value="A"> A. Yêu cầu "Make comparisons where relevant" (Thực hiện việc so sánh đối chiếu).</label>
+                <label class="option"><input type="radio" name="q19" value="B"> B. Yêu cầu "Select and report the main features" (Chỉ chọn lọc những đặc điểm CHÍNH).</label>
+                <label class="option"><input type="radio" name="q19" value="C"> C. Vi phạm đồng thời cả hai yêu cầu được nêu ở phương án A và phương án B.</label>
+                <label class="option"><input type="radio" name="q19" value="D"> D. Không vi phạm bất kỳ yêu cầu nào, việc liệt kê chi tiết mọi con số càng được khuyến khích.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Việc ôm đồm mọi số liệu chứng tỏ thí sinh thiếu khả năng chọn lọc và so sánh, làm bài rối rắm và mất điểm TA.</div>
+        </div>
+
+        <div class="question-card" data-section="Thông hiểu" data-answer="A">
+            <div class="q-text">Câu 20. Trong cách chia Body, phương pháp "Time-based division" khác "Category-based division" như thế nào?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q20" value="A"> A. Time-based chia Body 1 cho đầu kỳ, Body 2 cho cuối kỳ; Category chia Body 1 cho nhóm tăng, Body 2 nhóm giảm.</label>
+                <label class="option"><input type="radio" name="q20" value="B"> B. Cả hai bản chất là một, đều yêu cầu liệt kê số liệu theo trình tự thời gian xuất hiện trong đề bài.</label>
+                <label class="option"><input type="radio" name="q20" value="C"> C. Time-based không cần ghi rõ mốc thời gian; Category bắt buộc phải ghi chi tiết mọi số liệu phần trăm.</label>
+                <label class="option"><input type="radio" name="q20" value="D"> D. Time-based chỉ dùng cho biểu đồ đường (Line graph), trong khi Category chỉ dùng cho biểu đồ tròn (Pie chart).</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Có thể nhóm theo cụm thời gian (Time-based) hoặc theo xu hướng của từng đối tượng như đi lên/đi xuống (Category-based).</div>
+        </div>
+
+        <!-- PHẦN 3 -->
+        <div class="section-header sec3-bg">
+            PHẦN 3: VẬN DỤNG (Câu 21 - 30)
+            <span class="section-goal">Mục tiêu: Áp dụng kiến thức để sửa lỗi, nâng cấp từ vựng/ngữ pháp và chọn câu văn phù hợp.</span>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="C">
+            <div class="q-text">Câu 21. Đề: "The graph below shows the percentage of households with washing machines, refrigerators, and vacuum cleaners from 1920 to 2019." Chọn câu Paraphrase chuẩn xác nhất:</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q21" value="A"> A. The line graph illustrates the percentage of households with washing machines, refrigerators, and vacuum cleaners from 1920 to 2019.</label>
+                <label class="option"><input type="radio" name="q21" value="B"> B. The chart shows how many washing machines, refrigerators, and vacuum cleaners were bought from 1920 to 2019.</label>
+                <label class="option"><input type="radio" name="q21" value="C"> C. The line graph provides information about the proportion of families owning three different electrical appliances over a period of nearly a century starting from 1920.</label>
+                <label class="option"><input type="radio" name="q21" value="D"> D. In this essay, I will discuss the changes in the percentage of households with electrical appliances between 1920 and 2019.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Câu C thay thế từ khóa đúng ngữ cảnh: percentage -> proportion, households -> families. Câu A chép đề, B sai nghĩa, D sai văn phong.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 22. Dựa vào biểu đồ 3 loại máy đều tăng lên 100%, thời gian làm việc nhà giảm từ 50h xuống 10h/tuần. Đâu là câu Overview xuất sắc nhất (Band 7+)?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q22" value="A"> A. Overall, washing machines increased, vacuum cleaners increased, and refrigerators increased. Housework time decreased.</label>
+                <label class="option"><input type="radio" name="q22" value="B"> B. Overall, household appliance ownership grew remarkably over the period. Consequently, these advances significantly reduced the amount of time spent on housework.</label>
+                <label class="option"><input type="radio" name="q22" value="C"> C. Overall, refrigerators started at 2% and ended at 100%, showing the biggest change over the given period.</label>
+                <label class="option"><input type="radio" name="q22" value="D"> D. To sum up, people became lazier because all electrical machines did all the heavy housework for them.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Câu B gộp chung xu hướng và tạo mối liên hệ (correlation) với việc giảm thời gian, đúng chuẩn Band 7/8.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="A">
+            <div class="q-text">Câu 23. Chọn phương án kết hợp câu sử dụng cấu trúc so sánh/đối chiếu tốt nhất từ 2 câu đơn lẻ về Washing machines (40%) và Vacuum cleaners (30%):</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q23" value="A"> A. In 1920, washing machines were owned by 40% of households, followed closely by vacuum cleaners at 30%.</label>
+                <label class="option"><input type="radio" name="q23" value="B"> B. In 1920, washing machines were 40%. Secondly, the figure for vacuum cleaners were around 30%.</label>
+                <label class="option"><input type="radio" name="q23" value="C"> C. 40% households had washing machines. However, the vacuum cleaners had exactly 30%.</label>
+                <label class="option"><input type="radio" name="q23" value="D"> D. The washing machines were 40%, and then the vacuum cleaners were 30%.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Phương án A sử dụng mệnh đề rút gọn "followed closely by..." tạo tính liên kết cực tốt và so sánh tự nhiên.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 24. Xác định lỗi sai NGHIÊM TRỌNG NHẤT khiến câu văn sau bị Band 5 GRA: "In 1960, the rate of washing machines and vacuum cleaners increased... The figure for refrigerators were 90%."</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q24" value="A"> A. Dùng sai thì (bắt buộc phải sử dụng thì Hiện tại đơn cho mọi báo cáo).</label>
+                <label class="option"><input type="radio" name="q24" value="B"> B. Lỗi Subject-Verb Agreement (Sự hòa hợp chủ ngữ - động từ) rất cơ bản.</label>
+                <label class="option"><input type="radio" name="q24" value="C"> C. Hoàn toàn không có lỗi sai nào, câu văn này đã đạt chuẩn học thuật.</label>
+                <label class="option"><input type="radio" name="q24" value="D"> D. Viết quá ngắn, không miêu tả đủ mọi đặc điểm của biểu đồ được cung cấp.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> "The figure" là số ít nhưng động từ dùng "were". Lỗi sai ngữ pháp cơ bản này khiến bài rớt điểm xuống Band 5/6.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="C">
+            <div class="q-text">Câu 25. Để nâng cấp cụm từ "went down again", cụm từ nào sau đây là phù hợp nhất trong văn cảnh học thuật?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q25" value="A"> A. dropped significantly once more time</label>
+                <label class="option"><input type="radio" name="q25" value="B"> B. plummeted terribly to a low point</label>
+                <label class="option"><input type="radio" name="q25" value="C"> C. continued to decline / experienced a further decrease</label>
+                <label class="option"><input type="radio" name="q25" value="D"> D. crashed down completely to the bottom</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> "Continued to decline" mang tính học thuật. "Plummeted" hay "crashed" dùng cho sự rớt giá dữ dội, không hợp bối cảnh.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 26. Đoạn văn dùng "Secondly... Therefore... Finally... As a result..." lặp đi lặp lại đầu mỗi câu. Lỗi chính ở đây là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q26" value="A"> A. Sử dụng sai chính tả từ "overwhelmed" và thiếu cấu trúc câu bị động hợp lý.</label>
+                <label class="option"><input type="radio" name="q26" value="B"> B. Lạm dụng từ nối (Overuse of cohesive devices) ở đầu mỗi câu và lặp ý gây đứt gãy mạch văn.</label>
+                <label class="option"><input type="radio" name="q26" value="C"> C. Sử dụng quá nhiều câu phức chứa mệnh đề quan hệ khiến đoạn văn trở nên rối rắm.</label>
+                <label class="option"><input type="radio" name="q26" value="D"> D. Đưa ra quan điểm cá nhân quá mạnh mẽ thay vì giữ thái độ khách quan báo cáo số liệu.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Lỗi lạm dụng từ nối và lập luận vòng vèo khiến mạch văn kẹt ở Band 5/6.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="A">
+            <div class="q-text">Câu 27. Thay vì lặp lại "The proportion of...", thí sinh có thể dùng cấu trúc nào dưới đây để đa dạng hóa (ví dụ: 40%)?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q27" value="A"> A. 4 out of 10 households owned a washing machine.</label>
+                <label class="option"><input type="radio" name="q27" value="B"> B. The rate of the washing machine was accounted for 40%.</label>
+                <label class="option"><input type="radio" name="q27" value="C"> C. 40% is the exact number of the washing machine.</label>
+                <label class="option"><input type="radio" name="q27" value="D"> D. The amount of washing machines was calculated at 40%.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Biến đổi phần trăm thành phân số/tỷ lệ (4 out of 10) là kỹ thuật nâng band điểm xuất sắc.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 28. Phân tích theo tiêu chí TA, câu "Therefore, people spent less time on housework" mắc lỗi gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q28" value="A"> A. Mắc lỗi sai trầm trọng về việc trích dẫn số liệu không có thực trong biểu đồ gốc.</label>
+                <label class="option"><input type="radio" name="q28" value="B"> B. Trình bày suy luận nguyên nhân - kết quả (cause-effect) chủ quan, điều không được yêu cầu trong Writing Task 1.</label>
+                <label class="option"><input type="radio" name="q28" value="C"> C. Thiếu sự so sánh đối chiếu với các khoảng thời gian khác, khiến câu kết luận trở nên sáo rỗng.</label>
+                <label class="option"><input type="radio" name="q28" value="D"> D. Dùng từ nối "Therefore" sai ngữ pháp vì nó chỉ được phép đứng ở giữa câu thay vì đầu câu.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Dùng "Therefore" để chỉ ra nguyên nhân/kết quả là diễn giải chủ quan, Task 1 chỉ nên báo cáo xu hướng.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 29. Chọn phương án kết hợp hai câu đơn thành một câu phức (Complex sentence) chính xác để nâng điểm GRA:</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q29" value="A"> A. In 1920, washing machines were the most popular, because they lost their top spot in popularity later.</label>
+                <label class="option"><input type="radio" name="q29" value="B"> B. Although washing machines had the highest initial point in 1920, they later lost their top spot in popularity.</label>
+                <label class="option"><input type="radio" name="q29" value="C"> C. Washing machines were the most popular in 1920 and they lost their top spot in popularity eventually.</label>
+                <label class="option"><input type="radio" name="q29" value="D"> D. Washing machines were exceptionally popular, resulting directly in their lost top spot in the following decades.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Cấu trúc nhượng bộ "Although..." tạo ra một câu phức hoàn chỉnh thể hiện sự tương phản.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng" data-answer="B">
+            <div class="q-text">Câu 30. Chọn từ chính xác nhất để điền: "...but ______ (tủ lạnh) experienced a remarkable surge."</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q30" value="A"> A. keeping ice boxes</label>
+                <label class="option"><input type="radio" name="q30" value="B"> B. refrigerators</label>
+                <label class="option"><input type="radio" name="q30" value="C"> C. cooling storage cabinets</label>
+                <label class="option"><input type="radio" name="q30" value="D"> D. extreme cold machines</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Không được biến đổi danh từ thực thể cố định thành những cụm từ kỳ quặc. Giữ nguyên "refrigerators" là chuẩn xác nhất.</div>
+        </div>
+
+        <!-- PHẦN 4 -->
+        <div class="section-header sec4-bg">
+            PHẦN 4: VẬN DỤNG CAO (Câu 31 - 40)
+            <span class="section-goal">Mục tiêu: Đánh giá, chấm điểm đoạn văn hoàn chỉnh, phát hiện lỗi phức hợp để đạt chuẩn Band 7.0.</span>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="C">
+            <div class="q-text">Câu 31. Tại sao Overview chỉ liệt kê điểm cao nhất/thấp nhất của từng nhóm tuổi lại CHƯA đạt Band 7+?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q31" value="A"> A. Vì Overview thiếu số liệu cụ thể phần trăm cho từng nhóm, cần bổ sung số giờ xem TV chính xác.</label>
+                <label class="option"><input type="radio" name="q31" value="B"> B. Vì Overview quá dài và ôm đồm quá nhiều thông tin chi tiết, cần cắt bớt chỉ để lại một câu.</label>
+                <label class="option"><input type="radio" name="q31" value="C"> C. Vì chỉ liệt kê các điểm nhỏ lẻ mà chưa gom nhóm được các hoạt động để chỉ ra xu hướng toàn cảnh.</label>
+                <label class="option"><input type="radio" name="q31" value="D"> D. Vì Overview sử dụng sai thì (tense) khi miêu tả các sự kiện đã diễn ra trong quá khứ.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Chỉ liệt kê điểm lẻ tẻ là lỗi của Band 6. Cần gộp các hoạt động thành pattern chung (ví dụ Active vs Sedentary).</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="B">
+            <div class="q-text">Câu 32. Trong câu "...publishers do not have to cut down trees. Therefore, they will reduce logging", từ "they" gây ra vấn đề gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q32" value="A"> A. Sai hoàn toàn về mặt ngữ pháp. Bắt buộc phải thay thế bằng đại từ "It".</label>
+                <label class="option"><input type="radio" name="q32" value="B"> B. Gây bối rối (unclear referencing) vì không rõ từ này thay thế cho "e-books" hay "publishers".</label>
+                <label class="option"><input type="radio" name="q32" value="C"> C. Bị lặp lại ý tưởng quá nhiều lần. Nên xóa bỏ hoàn toàn từ "they" trong câu.</label>
+                <label class="option"><input type="radio" name="q32" value="D"> D. Hoàn toàn không có bất kỳ lỗi sai nào trong việc sử dụng đại từ tham chiếu này.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> "Unclear referencing" là lỗi điển hình Band 6. Cần làm rõ chủ ngữ thay vì dùng đại từ mơ hồ.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="C">
+            <div class="q-text">Câu 33. Kỹ thuật nào đã giúp nâng cấp đoạn liệt kê 3 số liệu nhàm chán thành câu Band 7+ dùng "while" và "were present in"?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q33" value="A"> A. Áp dụng cấu trúc Zigzag structure một cách triệt để nhằm liên kết mạch lạc giữa các đại lượng.</label>
+                <label class="option"><input type="radio" name="q33" value="B"> B. Đưa thêm các cụm từ thể hiện quan điểm cá nhân một cách khéo léo để làm mềm mại bài viết.</label>
+                <label class="option"><input type="radio" name="q33" value="C"> C. Thay đổi linh hoạt cấu trúc miêu tả và sử dụng liên từ so sánh (while) để tránh lặp cấu trúc cơ học.</label>
+                <label class="option"><input type="radio" name="q33" value="D"> D. Biến các câu đơn trần thuật thành dạng câu hỏi tu từ để thu hút sự chú ý của giám khảo.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Tránh lặp lại cấu trúc ngữ pháp cơ học bằng cách dùng thể bị động/trạng từ và mệnh đề nối giúp tăng điểm GRA và LR.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="C">
+            <div class="q-text">Câu 34. Nguyên nhân chính khiến đoạn văn toàn các câu đơn ngắn như "40% had washing machines. 30% had vacuum cleaners." kẹt ở GRA Band 6?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q34" value="A"> A. Đoạn văn chứa quá nhiều lỗi sai ngữ pháp cơ bản liên quan đến chia động từ khiến người đọc gặp khó khăn.</label>
+                <label class="option"><input type="radio" name="q34" value="B"> B. Tần suất viết sai chính tả của các từ vựng chuyên ngành quá cao, làm giảm tính chuyên nghiệp của bài.</label>
+                <label class="option"><input type="radio" name="q34" value="C"> C. Cấu trúc câu thiếu sự linh hoạt (limited flexibility), chủ yếu dùng câu đơn, thiếu sự kết hợp của câu phức.</label>
+                <label class="option"><input type="radio" name="q34" value="D"> D. Dùng thì Hiện tại đơn sai quy định thay vì thì Quá khứ đơn cho các sự kiện đã diễn ra trong quá khứ.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band 6 GRA ghi "A mix of simple and complex sentence forms is used but flexibility is limited". Viết toàn câu đơn đúng ngữ pháp vẫn chỉ đạt Band 6.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="B">
+            <div class="q-text">Câu 35. Biểu đồ 3 đường: Công nghệ giảm mạnh, Sách tăng mạnh, Quần áo giữ nguyên. Cách chia Body nào logic nhất?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q35" value="A"> A. Body 1: Liệt kê chi tiết số liệu của 4 năm đầu. Body 2: Tiếp tục liệt kê số liệu của 5 năm cuối.</label>
+                <label class="option"><input type="radio" name="q35" value="B"> B. Body 1: Sách và Đồ công nghệ (so sánh sự thay đổi ngược chiều). Body 2: Quần áo (ít biến động).</label>
+                <label class="option"><input type="radio" name="q35" value="C"> C. Gom toàn bộ thông tin viết thành một đoạn Body duy nhất cực dài để đảm bảo mạch văn không bị đứt.</label>
+                <label class="option"><input type="radio" name="q35" value="D"> D. Body 1: Chỉ tập trung miêu tả các số liệu cao nhất. Body 2: Tập trung miêu tả các số liệu thấp nhất.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Gom nhóm các đối tượng có xu hướng biến động mạnh để đối chiếu, hạng mục ít biến động để riêng thể hiện tính logic cao nhất (Category-based division).</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="B">
+            <div class="q-text">Câu 36. Viết "City became completely modern with factories everywhere" trong khi bản đồ chỉ vẽ thêm 2 nhà máy ở 1 thị trấn sẽ bị chấm Band mấy TA?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q36" value="A"> A. Đạt Band 8 vì sử dụng thành công cụm từ vựng học thuật mang tính biểu cảm cao như "completely modern".</label>
+                <label class="option"><input type="radio" name="q36" value="B"> B. Rớt xuống Band 4 hoặc 5 vì đưa thông tin thiếu chính xác và khái quát hóa sai sự thật (inaccurate detail).</label>
+                <label class="option"><input type="radio" name="q36" value="C"> C. Vẫn đạt Band 7 vì thể hiện được khả năng paraphrase xuất sắc các từ vựng được cung cấp trong đề bài.</label>
+                <label class="option"><input type="radio" name="q36" value="D"> D. Đạt mức Band 6 vững chắc vì đã cung cấp được một "overview" rõ ràng dù có đôi chút sai sót nhỏ.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Báo cáo sai lệch dữ liệu gốc và khái quát hóa quá đà sẽ kéo điểm TA xuống rất thấp.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="A">
+            <div class="q-text">Câu 37. Nguyên tắc cốt lõi để đạt Band 7.0 TA khi viết Overview cho dạng Quy trình (Process) là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q37" value="A"> A. Phải đếm được chính xác quy trình có bao nhiêu bước, bước đầu tiên và bước cuối cùng là gì.</label>
+                <label class="option"><input type="radio" name="q37" value="B"> B. Phải liệt kê tên tất cả các loại máy móc cũng như nguyên vật liệu được sử dụng xuyên suốt quy trình.</label>
+                <label class="option"><input type="radio" name="q37" value="C"> C. Phải giải thích chi tiết tại sao quy trình này lại đóng vai trò quan trọng đối với đời sống con người.</label>
+                <label class="option"><input type="radio" name="q37" value="D"> D. Phải nêu nhận xét đánh giá cá nhân khách quan về mức độ phức tạp của quy trình đang được mô tả.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Tổng quan của Process bắt buộc phải chỉ ra tổng số bước và điểm khởi đầu - kết thúc để tạo ra "clear overview".</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="B">
+            <div class="q-text">Câu 38. Đoạn "First... Second... Third... Fourth..." kìm hãm bài ở Band 6 CC vì sao và giải pháp là gì?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q38" value="A"> A. Dùng sai hoàn toàn chức năng của từ nối, bắt buộc phải đổi sang cụm từ "In addition" hoặc "Furthermore".</label>
+                <label class="option"><input type="radio" name="q38" value="B"> B. Từ nối đúng nhưng dùng quá máy móc. Giải pháp: Sử dụng mệnh đề phụ, câu phức (After V-ing...).</label>
+                <label class="option"><input type="radio" name="q38" value="C"> C. Bài viết đang thiếu hụt nghiêm trọng các từ nối giữa các mệnh đề, làm mất đi sự liên kết logic.</label>
+                <label class="option"><input type="radio" name="q38" value="D"> D. Cấu trúc của các câu này quá dài và phức tạp, khiến người đọc bị rối khi cố gắng theo dõi quá trình.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Lạm dụng từ nối đếm số là mechanical cohesion. Nâng cấp bằng relative clauses/time clauses giúp bài tự nhiên.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="C">
+            <div class="q-text">Câu 39. Trong Table có ô ghi "No data" cho năm 2006. Cách xử lý nào thể hiện sự tinh tế của Band 7 TA?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q39" value="A"> A. Bỏ qua hoàn toàn, tuyệt đối không nhắc đến khoảng thời gian năm 2006 để tránh làm bài viết bị loãng thông tin.</label>
+                <label class="option"><input type="radio" name="q39" value="B"> B. Khéo léo ngoại suy ra một con số ước chừng dựa vào xu hướng của các năm trước và sau đó để bài đủ ý.</label>
+                <label class="option"><input type="radio" name="q39" value="C"> C. Báo cáo rõ ràng rành mạch sự thiếu hụt dữ liệu, sau đó thực hiện bước chuyển tiếp so sánh với năm sau.</label>
+                <label class="option"><input type="radio" name="q39" value="D"> D. Dành một câu riêng biệt để phân tích lý do chủ quan tại sao năm 2006 chưa có dữ liệu Internet được thu thập.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Không bỏ sót hạng mục bằng cách báo cáo trung thực sự vắng mặt của dữ liệu, sau đó so sánh với năm tiếp theo.</div>
+        </div>
+
+        <div class="question-card" data-section="Vận dụng cao" data-answer="B">
+            <div class="q-text">Câu 40. Điều nào tổng kết đúng nhất về một bài viết đạt Band 7.0 so với Band 6.0 cho Writing Task 1?</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q40" value="A"> A. Ưu tiên việc nhồi nhét thật nhiều từ vựng học thuật phức tạp, phớt lờ việc sai số liệu vì từ vựng quan trọng hơn.</label>
+                <label class="option"><input type="radio" name="q40" value="B"> B. Ưu tiên sự CHÍNH XÁC của dữ liệu, nhóm ý logic, liên kết tự nhiên, và kiểm soát ngữ pháp tốt với nhiều câu phức chuẩn.</label>
+                <label class="option"><input type="radio" name="q40" value="C"> C. Yêu cầu tiên quyết là bài làm bắt buộc phải viết dài hơn 250 từ để thể hiện sự phong phú trong khả năng miêu tả chi tiết.</label>
+                <label class="option"><input type="radio" name="q40" value="D"> D. Bắt buộc bài viết phải có một đoạn kết luận chứa đựng quan điểm cá nhân xuất sắc về xu hướng tương lai của biểu đồ.</label>
+            </div>
+            <div class="explanation"><strong>Giải thích:</strong> Band 7 ưu tiên "Error-free", sự chính xác cả về mặt chọn lọc dữ liệu, từ vựng hợp bối cảnh, liên kết tự nhiên và câu phức chuẩn.</div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-submit" id="btnSubmit">Nộp Bài & Xem Điểm</button>
+            <button type="button" class="btn btn-retry" id="btnRetry">Làm Lại Từ Đầu</button>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box" id="summaryBox">
+            <h3 class="summary-title">Phân Tích Chi Tiết Năng Lực</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mức độ nhận thức</th>
+                        <th>Số câu đúng</th>
+                        <th>Tỷ lệ</th>
+                    </tr>
+                </thead>
+                <tbody id="summaryBody">
+                    <!-- Javascript will inject data here -->
+                </tbody>
+            </table>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const btnSubmit = document.getElementById("btnSubmit");
+        const btnRetry = document.getElementById("btnRetry");
+        const resultBanner = document.getElementById("result-banner");
+        const summaryBox = document.getElementById("summaryBox");
+        const summaryBody = document.getElementById("summaryBody");
+        const allCards = document.querySelectorAll(".question-card");
+        
+        const sectionsConfig = {
+            "Nhận biết": 10,
+            "Thông hiểu": 10,
+            "Vận dụng": 10,
+            "Vận dụng cao": 10
+        };
+
+        btnSubmit.addEventListener("click", () => {
+            let totalScore = 0;
+            let sectionScores = {
+                "Nhận biết": 0,
+                "Thông hiểu": 0,
+                "Vận dụng": 0,
+                "Vận dụng cao": 0
+            };
+
+            // Grade the quiz
+            allCards.forEach(card => {
+                const section = card.getAttribute("data-section");
+                const correctAnswer = card.getAttribute("data-answer");
+                const inputs = card.querySelectorAll("input[type='radio']");
+                let isAnsweredCorrectly = false;
+
+                inputs.forEach(input => {
+                    const label = input.parentElement;
+                    // Reset styling classes
+                    label.classList.remove("correct", "incorrect");
+                    
+                    if (input.checked) {
+                        if (input.value === correctAnswer) {
+                            label.classList.add("correct");
+                            isAnsweredCorrectly = true;
+                        } else {
+                            label.classList.add("incorrect");
+                        }
+                    } else if (input.value === correctAnswer) {
+                        // Highlight the correct answer anyway if user got it wrong or missed it
+                        label.classList.add("correct");
+                    }
+                    
+                    // Disable inputs after submit
+                    input.disabled = true;
+                });
+
+                if (isAnsweredCorrectly) {
+                    totalScore++;
+                    if (sectionScores[section] !== undefined) {
+                        sectionScores[section]++;
+                    }
+                }
+
+                // Show explanation
+                const exp = card.querySelector(".explanation");
+                if (exp) exp.style.display = "block";
+            });
+
+            // Calculate overall percentage
+            const percentage = Math.round((totalScore / 40) * 100);
+
+            // Display Top Banner
+            resultBanner.textContent = `Bạn đã đạt: ${totalScore} / 40 câu (${percentage}%)`;
+            resultBanner.style.display = "block";
+
+            // Populate Summary Table
+            summaryBody.innerHTML = "";
+            for (const [secName, maxScore] of Object.entries(sectionsConfig)) {
+                const secScore = sectionScores[secName];
+                const secPercent = Math.round((secScore / maxScore) * 100);
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td><strong>${secName}</strong></td>
+                    <td>${secScore} / ${maxScore}</td>
+                    <td>${secPercent}%</td>
+                `;
+                summaryBody.appendChild(row);
+            }
+            summaryBox.style.display = "block";
+
+            // UI Toggle
+            btnSubmit.style.display = "none";
+            btnRetry.style.display = "inline-block";
+
+            // Scroll to top to see result
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        btnRetry.addEventListener("click", () => {
+            // Reset everything
+            allCards.forEach(card => {
+                const inputs = card.querySelectorAll("input[type='radio']");
+                inputs.forEach(input => {
+                    input.checked = false;
+                    input.disabled = false;
+                    input.parentElement.classList.remove("correct", "incorrect");
+                });
+                
+                const exp = card.querySelector(".explanation");
+                if (exp) exp.style.display = "none";
+            });
+
+            resultBanner.style.display = "none";
+            summaryBox.style.display = "none";
+            
+            btnSubmit.style.display = "inline-block";
+            btnRetry.style.display = "none";
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
